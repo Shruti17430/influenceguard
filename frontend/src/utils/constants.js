@@ -1,4 +1,5 @@
 
+
 export const API_BASE_URL = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 ).replace(/\/$/, '')
@@ -9,7 +10,11 @@ export const ENDPOINTS = {
   fakeFollowers: '/api/v1/detect/fake-followers',
   fakeLikes: '/api/v1/detect/fake-likes',
   fakeEngagement: '/api/v1/detect/fake-engagement',
-  spamComment: '/api/v1/detect/spam-comment',
+
+  // Spam Comment Detection
+ // spamComment: '/api/v1/detect/spam',
+ spamComment: '/api/v1/detect/spam-comment',
+
   coordinated: '/api/v1/detect/coordinated-activity',
 
   network: '/api/v1/analyze/network',
@@ -26,6 +31,7 @@ export const ENDPOINTS = {
   notificationReadAll: '/api/v1/notifications/read-all',
   notificationDelete: (id) => `/api/v1/notifications/${id}`,
 
+  // Authentication
   authRegister: '/api/v1/auth/register',
   authLogin: '/api/v1/auth/login',
   authMe: '/api/v1/auth/me',
@@ -45,7 +51,6 @@ export const RISK_COLORS = {
 export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
-
 
 
 // export const API_BASE_URL = (
@@ -69,6 +74,12 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 //   dashboard: '/api/v1/dashboard/summary',
 //   dashboardTrends: '/api/v1/dashboard/trends',
 
+//   // Notifications
+//   notifications: '/api/v1/notifications',
+//   notificationRead: (id) => `/api/v1/notifications/${id}/read`,
+//   notificationReadAll: '/api/v1/notifications/read-all',
+//   notificationDelete: (id) => `/api/v1/notifications/${id}`,
+
 //   authRegister: '/api/v1/auth/register',
 //   authLogin: '/api/v1/auth/login',
 //   authMe: '/api/v1/auth/me',
@@ -88,3 +99,6 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 // export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 // export const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+
+

@@ -1,15 +1,16 @@
-/* --- LAYOUT & SIDEBAR --- */
+/* --- LAYOUT & SIDEBAR (dark theme) --- */
 .app-shell {
   display: flex;
   min-height: 100vh;
-  background: #f5f7fb;
+  background: transparent;
 }
 
 /* Sidebar */
 .sidebar {
   width: 260px;
-  background: #111827;
-  color: #f3f4f6;
+  background: #070c22;
+  color: #e8ecff;
+  border-right: 1px solid #18234d;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease;
@@ -25,11 +26,12 @@
   align-items: center;
   gap: 12px;
   padding: 24px;
-  border-bottom: 1px solid #1f2937;
+  border-bottom: 1px solid #18234d;
 }
 
 .brand-icon {
-  background: #3b82f6;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.5);
   color: white;
   padding: 8px;
   border-radius: 10px;
@@ -45,13 +47,13 @@
 
 .brand span {
   font-size: 10px;
-  color: #9ca3af;
+  color: #8d98c4;
   letter-spacing: 1px;
 }
 
 .menu-label {
   font-size: 11px;
-  color: #6b7280;
+  color: #5f6ea6;
   font-weight: 600;
   padding: 20px 24px 10px;
   letter-spacing: 1px;
@@ -71,7 +73,7 @@
   padding: 12px 16px;
   background: transparent;
   border: none;
-  color: #9ca3af;
+  color: #8d98c4;
   font-size: 14px;
   font-weight: 500;
   border-radius: 8px;
@@ -81,12 +83,13 @@
 }
 
 .menu-item:hover {
-  background: #1f2937;
+  background: rgba(59, 130, 246, 0.1);
   color: white;
 }
 
 .menu-item.active {
-  background: #3b82f6;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
   color: white;
 }
 
@@ -96,8 +99,8 @@
 }
 
 .pro-card {
-  background: #1f2937;
-  border: 1px solid #374151;
+  background: #0d1638;
+  border: 1px solid #223067;
   padding: 16px;
   border-radius: 12px;
   font-size: 13px;
@@ -106,8 +109,8 @@
   gap: 8px;
 }
 
-.pro-card strong { color: #f3f4f6; }
-.pro-card p { color: #9ca3af; margin: 0; font-size: 12px; }
+.pro-card strong { color: #e8ecff; }
+.pro-card p { color: #8d98c4; margin: 0; font-size: 12px; }
 .mobile-close { display: none; }
 
 /* Main Content */
@@ -125,26 +128,26 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 32px;
-  background: #f5f7fb;
+  background: transparent;
 }
 
 .breadcrumb {
   font-size: 12px;
-  color: #6b7280;
+  color: #8d98c4;
   margin-bottom: 4px;
 }
 
 .topbar h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #111827;
+  color: #ffffff;
   margin: 0;
 }
 
 .top-avatar {
   width: 40px;
   height: 40px;
-  background: #3b82f6;
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -180,7 +183,347 @@
     color: inherit;
     cursor: pointer;
   }
-  .mobile-close { margin-left: auto; color: #9ca3af; }
+  .mobile-close { margin-left: auto; color: #8d98c4; }
   .topbar { padding: 16px; }
   .page-content { padding: 0 16px 16px; }
+}
+
+
+
+/* ================================
+   NOTIFICATION BELL & DROPDOWN
+================================ */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.notification-wrapper {
+  position: relative;
+}
+
+.bell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a1130;
+  border: 1px solid #223067;
+  border-radius: 10px;
+  color: #8d98c4;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bell:hover {
+  background: #0d1638;
+  color: #ffffff;
+}
+
+.notification-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ef4444;
+  color: white;
+  border: 2px solid #050816;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  background: #0a1130;
+  border: 1px solid #223067;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #18234d;
+}
+
+.notification-header h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.notification-header span {
+  font-size: 12px;
+  color: #8d98c4;
+}
+
+.notification-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notification-header-actions button,
+.notification-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #8d98c4;
+  cursor: pointer;
+}
+
+.notification-header-actions button:hover,
+.notification-actions button:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: #93c5fd;
+}
+
+.notification-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #18234d;
+}
+
+.notification-item.unread {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.notification-item.read {
+  background: transparent;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.notification-title-row strong {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.notification-content > p {
+  margin: 0 0 7px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b9c6ef;
+  overflow-wrap: anywhere;
+}
+
+.notification-username {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #7aa7ff;
+}
+
+.unread-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #3b82f6;
+  border-radius: 50%;
+}
+
+.notification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: #6f7aa8;
+}
+
+.notification-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.notification-empty {
+  padding: 25px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #8d98c4;
+}
+
+.notification-error {
+  margin: 0;
+  padding: 10px 16px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .notification-dropdown {
+    position: fixed;
+    top: 75px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+  }
+
+  .notification-list {
+    max-height: 65vh;
+  }
+}
+
+
+
+/* =================================
+   NOTIFICATION RISK INDICATORS
+================================= */
+
+.notification-indicator {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-indicator.success {
+  color: #16a37a;
+  background: rgba(22, 163, 122, 0.12);
+}
+
+.notification-indicator.medium {
+  color: #e6a23c;
+  background: rgba(230, 162, 60, 0.13);
+}
+
+.notification-indicator.high,
+.notification-indicator.failed {
+  color: #ef5b65;
+  background: rgba(239, 91, 101, 0.12);
+}
+
+.notification-indicator.default {
+  color: #8d98c4;
+  background: rgba(100, 116, 139, 0.12);
+}
+
+/* Risk Labels */
+
+.notification-risk {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.notification-risk.success {
+  color: #16a37a;
+  background: rgba(22, 163, 122, 0.12);
+}
+
+.notification-risk.medium {
+  color: #e6a23c;
+  background: rgba(230, 162, 60, 0.13);
+}
+
+.notification-risk.high,
+.notification-risk.failed {
+  color: #ef5b65;
+  background: rgba(239, 91, 101, 0.12);
+}
+
+.notification-risk.default {
+  color: #8d98c4;
+  background: rgba(100, 116, 139, 0.12);
+}
+
+/* Refresh Animation */
+
+.spin {
+  animation: notification-spin 1s linear infinite;
+}
+
+@keyframes notification-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+/* Read / Unread Status */
+
+.read-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.read-status.is-read {
+  color: #8d98c4;
+  background: rgba(141, 152, 196, 0.12);
+}
+
+.read-status.is-unread {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+/* Unread notification highlight */
+
+.notification-item.unread {
+  background: rgba(59, 130, 246, 0.14);
+  border-left: 3px solid #3b82f6;
+}
+
+.notification-item.read {
+  background: transparent;
+  border-left: 3px solid transparent;
 }
